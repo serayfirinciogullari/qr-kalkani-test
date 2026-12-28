@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- Posterdeki QR'ın açtığı tanıtım sayfası; elle yazıldı, sayfa_uret.py buna dokunmaz -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QR Kalkanı · Bitirme projesi</title>
+<style>
+:root{--mavi:#1f3be0;--yazi:#15182b;--soluk:#565c75;--cizgi:#dfe2ee;--zemin:#f6f7fc}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--yazi);background:#fff}
+header{background:var(--mavi);color:#fff;padding:36px 20px 32px}
+main,header>div{max-width:640px;margin:0 auto}
+main{padding:0 20px 40px}
+header img{width:76px;height:76px;border-radius:17px;display:block;border:1px solid rgba(255,255,255,.45)}
+h1{font-size:32px;line-height:1.15;margin:16px 0 8px}
+header p{margin:0;font-size:18px}
+h2{font-size:22px;line-height:1.25;margin:36px 0 10px}
+p{margin:0 0 12px}
+figure{margin:16px 0 0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--cizgi);border-radius:12px}
+figcaption{color:var(--soluk);font-size:15px;margin-top:8px}
+ol{padding-left:22px;margin:0}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--cizgi)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:15px;color:var(--soluk);font-weight:600}
+tr.son td{font-weight:700}
+.not{background:var(--zemin);border-radius:12px;padding:16px;margin-top:16px}
+.not p:last-child{margin:0}
+footer{color:var(--soluk);font-size:15px;border-top:1px solid var(--cizgi);margin-top:36px;padding-top:16px}
+</style>
+</head>
+<body>
+<header><div>
+<img src="ikon.png" alt="QR Kalkanı uygulama ikonu" width="76" height="76">
+<h1>QR Kalkanı</h1>
+<p>Bu QR kodun üstüne sahte etiket yapıştırılmış mı? Telefonun kamerası söylüyor.</p>
+</div></header>
+<main>
+<h2>Sorun ne?</h2>
+<p>Dolandırıcılar kafe, otopark gibi yerlerdeki QR kodların üstüne kendi etiketlerini yapıştırıyor. Kodu okutan kişi farkında olmadan sahte bir siteye gidiyor.</p>
+<figure><img src="temiz-etiketli.jpg" alt="Solda temiz bir QR kod, sağda üstüne sahte etiket yapıştırılmış hâli"><figcaption>Aynı yerdeki QR kodun temiz ve sahte etiketli hâli.</figcaption></figure>
+
+<h2>Uygulama ne gösteriyor?</h2>
+<figure><img src="kirmizi.jpg" alt="Uygulamanın kırmızı sonuç kartı: Sahte etiket olabilir"><figcaption>Sahte etiketli bir QR kod: kırmızı uyarı.</figcaption></figure>
+<figure><img src="sari.jpg" alt="Uygulamanın sonuç kartı: Etiket görülmedi, link şüpheli"><figcaption>Etiket yok ama bağlantı şifresiz: sarı uyarı.</figcaption></figure>
+
+<h2>Nasıl çalışıyor?</h2>
+<ol>
+<li>Kamera QR kodu görünce tek bir fotoğraf çeker.</li>
+<li>Yapay zekâ modeli (YOLO11n) kodun çevresinde etiket izi arar: kalkık kenar, gölge, alttan görünen kâğıt.</li>
+<li>Koddaki bağlantı açılmadan, yalnızca metnine bakılarak kontrol edilir.</li>
+<li>Sonuç yaklaşık iki saniyede yeşil, sarı ya da kırmızı olarak çıkar.</li>
+</ol>
+<p class="not">Her şey telefonda çalışır. Fotoğraf hiçbir yere gönderilmez, internet gerekmez.</p>
+
+<h2>Sonuçlar</h2>
+<table>
+<tr><th>Yöntem</th><th>Yakalama</th><th>Yanlış alarm</th></tr>
+<tr><td>Klasik görüntü işleme</td><td>%72,0</td><td>%81,9</td></tr>
+<tr class="son"><td>Son model</td><td>%100</td><td>%1,6</td></tr>
+</table>
+<p style="margin-top:12px">Modelin eğitimde görmediği 4 düzenekten 252 görüntüyle ölçüldü. Yeni bir ortamda beklenen yanlış alarm yaklaşık %11.</p>
+<div class="not">
+<p><strong>Henüz çözülmeyenler</strong></p>
+<p>Telefonla yapılan küçük bir denemede 5 yeni sahte etiketin 4'ü yakalandı, ama etiketsiz 5 QR kodun 3'ünde yanlış alarm çıktı. Loş ışık ve kendisi kart gibi duran QR kodlar da modeli zorluyor.</p>
+</div>
+
+<h2>Uygulamayı deneyebilir miyim?</h2>
+<p>Çok yakında. Uygulama TestFlight'a (Apple'ın deneme sürümü uygulaması) gönderildi, inceleniyor. Sözlü sunumda canlı olarak gösterilecek.</p>
+<footer>İzmir Bakırçay Üniversitesi, Bilgisayar Mühendisliği bitirme projesi, 2026-2027. Bu sayfa bilgi istemez ve toplamaz.</footer>
+</main>
+</body>
+</html>
